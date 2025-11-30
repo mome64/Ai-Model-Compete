@@ -32,11 +32,11 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`flex flex-col h-full bg-gray-900/50 border-r border-gray-800 ${
+      className={`flex flex-col h-full bg-background/50 border-r border-border ${
         sidebarOpen ? "w-64" : "w-20"
       }`}
     >
-      <div className="p-4 border-b border-gray-800">
+      <div className="p-4 border-b border-border">
         <h2
           className={`text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent ${
             !sidebarOpen && "hidden"
@@ -59,8 +59,8 @@ const Navigation = () => {
                     variant={isActive ? "secondary" : "ghost"}
                     className={`w-full justify-start ${
                       isActive
-                        ? "bg-cyan-900/30 text-cyan-400 hover:bg-cyan-900/40"
-                        : "text-gray-300 hover:bg-gray-800 hover:text-white"
+                        ? "bg-primary/20 text-primary hover:bg-primary/30"
+                        : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
@@ -77,9 +77,9 @@ const Navigation = () => {
         </ul>
       </div>
 
-      <div className="p-4 border-t border-gray-800">
+      <div className="p-4 border-t border-border">
         {sidebarOpen && (
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-muted-foreground">
             AI Model Evaluation Arena v1.0
           </div>
         )}

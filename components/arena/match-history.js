@@ -122,13 +122,15 @@ const MatchHistory = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-white">Match History</h2>
-          <p className="text-gray-400">Review past battles and results</p>
+          <h2 className="text-2xl font-bold text-foreground">Match History</h2>
+          <p className="text-muted-foreground">
+            Review past battles and results
+          </p>
         </div>
         <div className="flex gap-2">
           <Button
             variant="outline"
-            className="border-gray-700 text-gray-300 hover:bg-gray-800"
+            className="border-border text-foreground hover:bg-accent"
           >
             <Filter className="h-4 w-4 mr-2" />
             Filter
@@ -143,8 +145,8 @@ const MatchHistory = () => {
           onClick={() => setFilter("all")}
           className={
             filter === "all"
-              ? "bg-cyan-600 hover:bg-cyan-700"
-              : "border-gray-700 text-gray-300 hover:bg-gray-800"
+              ? "bg-primary hover:bg-primary/90"
+              : "border-border text-foreground hover:bg-accent"
           }
         >
           All Matches
@@ -154,8 +156,8 @@ const MatchHistory = () => {
           onClick={() => setFilter("automated")}
           className={
             filter === "automated"
-              ? "bg-cyan-600 hover:bg-cyan-700"
-              : "border-gray-700 text-gray-300 hover:bg-gray-800"
+              ? "bg-primary hover:bg-primary/90"
+              : "border-border text-foreground hover:bg-accent"
           }
         >
           AI Judged
@@ -166,7 +168,7 @@ const MatchHistory = () => {
           className={
             filter === "user"
               ? "bg-purple-600 hover:bg-purple-700"
-              : "border-gray-700 text-gray-300 hover:bg-gray-800"
+              : "border-border text-foreground hover:bg-accent"
           }
         >
           User Judged
@@ -177,7 +179,7 @@ const MatchHistory = () => {
           className={
             filter === "hybrid"
               ? "bg-amber-600 hover:bg-amber-700"
-              : "border-gray-700 text-gray-300 hover:bg-gray-800"
+              : "border-border text-foreground hover:bg-accent"
           }
         >
           Hybrid
@@ -193,23 +195,27 @@ const MatchHistory = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
           >
-            <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
+            <Card className="bg-card border-border">
               <CardContent className="p-0">
-                <div className="p-4 border-b border-gray-800">
+                <div className="p-4 border-b border-border">
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-gray-800">
+                      <div className="p-2 rounded-lg bg-muted">
                         <Calendar className="h-5 w-5 text-cyan-400" />
                       </div>
                       <div>
-                        <h3 className="font-medium text-white">{match.date}</h3>
-                        <p className="text-sm text-gray-400">{match.time}</p>
+                        <h3 className="font-medium text-foreground">
+                          {match.date}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {match.time}
+                        </p>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
                       {getModeBadge(match.mode)}
-                      <Badge className="bg-gray-900/30 text-gray-400 flex items-center gap-1">
+                      <Badge className="bg-muted text-muted-foreground flex items-center gap-1">
                         <Clock className="h-3 w-3" />
                         {match.duration}
                       </Badge>
@@ -219,10 +225,10 @@ const MatchHistory = () => {
 
                 <div className="p-4">
                   <div className="mb-4">
-                    <h4 className="font-medium text-white mb-2">
+                    <h4 className="font-medium text-foreground mb-2">
                       "{match.prompt}"
                     </h4>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Zap className="h-4 w-4" />
                       <span>Final Score: {match.score}/10</span>
                     </div>
@@ -232,7 +238,7 @@ const MatchHistory = () => {
                     {match.models.map((model, modelIndex) => (
                       <div key={modelIndex} className="flex items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-white">{model}</span>
+                          <span className="text-foreground">{model}</span>
                           {getWinnerBadge(match.winner, model)}
                         </div>
                       </div>
@@ -242,7 +248,7 @@ const MatchHistory = () => {
                   <div className="flex justify-end">
                     <Button
                       variant="outline"
-                      className="border-gray-700 text-gray-300 hover:bg-gray-800"
+                      className="border-border text-foreground hover:bg-accent"
                     >
                       <Eye className="h-4 w-4 mr-2" />
                       View Details
@@ -257,11 +263,13 @@ const MatchHistory = () => {
 
       {filteredMatches.length === 0 && (
         <div className="text-center py-12">
-          <History className="h-12 w-12 text-gray-600 mx-auto mb-4" />
-          <h3 className="text-xl font-medium text-white mb-2">
+          <History className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+          <h3 className="text-xl font-medium text-foreground mb-2">
             No matches found
           </h3>
-          <p className="text-gray-500">Try adjusting your filter criteria</p>
+          <p className="text-muted-foreground">
+            Try adjusting your filter criteria
+          </p>
         </div>
       )}
     </div>

@@ -1,30 +1,35 @@
 "use client";
 
 import Navigation from "@/components/arena/navigation";
-import SidebarToggle from "@/components/arena/sidebar-toggle";
+import SidebarToggleButton from "@/components/arena/sidebar-toggle-button";
+import ThemeToggle from "@/components/arena/theme-toggle";
 import { useSidebar } from "@/contexts/sidebar-context.jsx";
 
 export default function ArenaLayout({ children }) {
   const { sidebarOpen } = useSidebar();
-
   return (
-    <div className="flex h-screen bg-black text-white">
+    <div className="flex h-screen bg-background text-foreground">
       {/* Sidebar */}
-      <div className="transition-all duration-300 ease-in-out">
+      <div
+        className={`${
+          sidebarOpen ? "w-64" : "w-20"
+        } transition-all duration-300 ease-in-out`}
+      >
         <Navigation />
       </div>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <header className="bg-gray-900/50 border-b border-gray-800 p-4">
+        <header className="bg-background/50 border-b border-border p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <SidebarToggle />
+              <SidebarToggleButton />
               <h1 className="text-xl font-semibold">AI Model Arena</h1>
             </div>
             <div className="flex items-center space-x-4">
-              <button className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700">
+              <ThemeToggle />
+              <button className="p-2 rounded-lg bg-muted hover:bg-accent">
                 <svg
                   className="h-5 w-5"
                   fill="none"

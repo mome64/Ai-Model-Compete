@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useTheme } from "@/contexts/theme-context.jsx";
 import {
   Settings,
   Palette,
@@ -19,7 +20,7 @@ import {
 } from "lucide-react";
 
 const SettingsPanel = () => {
-  const [theme, setTheme] = useState("dark");
+  const { theme, setTheme } = useTheme();
   const [notifications, setNotifications] = useState({
     email: true,
     push: false,

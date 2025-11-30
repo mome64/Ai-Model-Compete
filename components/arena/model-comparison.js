@@ -81,9 +81,9 @@ const ModelComparison = ({ models = [] }) => {
   return (
     <div className="space-y-6">
       {/* Model Selection */}
-      <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
+      <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-white">
+          <CardTitle className="flex items-center gap-2 text-foreground">
             <Zap className="h-5 w-5 text-cyan-400" />
             Select Models to Battle
           </CardTitle>
@@ -98,27 +98,31 @@ const ModelComparison = ({ models = [] }) => {
                 onClick={() => toggleModelSelection(model)}
                 className={`p-4 rounded-lg border cursor-pointer transition-all ${
                   selectedModels.some((m) => m.id === model.id)
-                    ? "border-cyan-500 bg-cyan-900/20"
-                    : "border-gray-700 bg-gray-800/50 hover:border-gray-600"
+                    ? "border-primary bg-primary/20"
+                    : "border-border bg-muted/50 hover:border-accent"
                 }`}
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="font-medium text-white">{model.name}</h3>
-                    <p className="text-sm text-gray-400">{model.provider}</p>
+                    <h3 className="font-medium text-foreground">
+                      {model.name}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {model.provider}
+                    </p>
                   </div>
                   <Badge
                     variant="secondary"
-                    className="bg-cyan-900/30 text-cyan-400"
+                    className="bg-primary/20 text-primary"
                   >
                     {model.rating}
                   </Badge>
                 </div>
                 <div className="mt-3 flex gap-2">
-                  <div className="text-xs bg-gray-700/50 px-2 py-1 rounded">
+                  <div className="text-xs bg-muted/50 px-2 py-1 rounded">
                     Speed: {model.speed}
                   </div>
-                  <div className="text-xs bg-gray-700/50 px-2 py-1 rounded">
+                  <div className="text-xs bg-muted/50 px-2 py-1 rounded">
                     Accuracy: {model.accuracy}%
                   </div>
                 </div>
@@ -150,7 +154,7 @@ const ModelComparison = ({ models = [] }) => {
             <Button
               onClick={resetBattle}
               variant="outline"
-              className="border-gray-700 text-gray-300 hover:bg-gray-800"
+              className="border-border text-foreground hover:bg-accent"
             >
               <RotateCcw className="h-4 w-4 mr-2" />
               Reset
@@ -164,7 +168,7 @@ const ModelComparison = ({ models = [] }) => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-lg p-6 text-center"
+          className="bg-card border border-border rounded-lg p-6 text-center"
         >
           <div className="flex flex-col items-center justify-center py-8">
             <motion.div
@@ -174,11 +178,13 @@ const ModelComparison = ({ models = [] }) => {
             >
               <Zap className="h-12 w-12 text-cyan-400" />
             </motion.div>
-            <h3 className="text-xl font-semibold text-white mb-2">
+            <h3 className="text-xl font-semibold text-foreground mb-2">
               Battle in Progress
             </h3>
-            <p className="text-gray-400">Models are generating responses...</p>
-            <div className="mt-4 w-full max-w-md h-2 bg-gray-800 rounded-full overflow-hidden">
+            <p className="text-muted-foreground">
+              Models are generating responses...
+            </p>
+            <div className="mt-4 w-full max-w-md h-2 bg-muted rounded-full overflow-hidden">
               <motion.div
                 className="h-full bg-gradient-to-r from-cyan-500 to-purple-500"
                 initial={{ width: 0 }}
@@ -197,10 +203,10 @@ const ModelComparison = ({ models = [] }) => {
           className="space-y-6"
         >
           {/* Winner Announcement */}
-          <Card className="bg-gradient-to-br from-amber-900/20 to-amber-900/5 border border-amber-800/50">
+          <Card className="bg-amber-900/20 border border-amber-800/50">
             <CardContent className="py-6 text-center">
               <Trophy className="h-12 w-12 text-amber-400 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-2">
+              <h3 className="text-2xl font-bold text-foreground mb-2">
                 Battle Complete!
               </h3>
               <p className="text-amber-400 text-lg">
@@ -213,16 +219,13 @@ const ModelComparison = ({ models = [] }) => {
           {/* Detailed Comparison */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {selectedModels.map((model) => (
-              <Card
-                key={model.id}
-                className="bg-gradient-to-br from-gray-900 to-black border-gray-800"
-              >
+              <Card key={model.id} className="bg-card border-border">
                 <CardHeader>
-                  <CardTitle className="flex items-center justify-between text-white">
+                  <CardTitle className="flex items-center justify-between text-foreground">
                     <span>{model.name}</span>
                     <Badge
                       variant="secondary"
-                      className="bg-cyan-900/30 text-cyan-400"
+                      className="bg-primary/20 text-primary"
                     >
                       Score: {results.scores[model.id]}
                     </Badge>
@@ -234,14 +237,14 @@ const ModelComparison = ({ models = [] }) => {
                       ([attribute, scores]) => (
                         <div key={attribute} className="space-y-2">
                           <div className="flex justify-between text-sm">
-                            <span className="text-gray-400 capitalize">
+                            <span className="text-muted-foreground capitalize">
                               {attribute}
                             </span>
-                            <span className="text-white font-medium">
+                            <span className="text-foreground font-medium">
                               {scores[model.id]}%
                             </span>
                           </div>
-                          <div className="w-full bg-gray-800 rounded-full h-2">
+                          <div className="w-full bg-muted rounded-full h-2">
                             <div
                               className="bg-gradient-to-r from-cyan-500 to-purple-500 h-2 rounded-full"
                               style={{ width: `${scores[model.id]}%` }}
@@ -267,7 +270,7 @@ const ModelComparison = ({ models = [] }) => {
             </Button>
             <Button
               variant="outline"
-              className="border-gray-700 text-gray-300 hover:bg-gray-800"
+              className="border-border text-foreground hover:bg-accent"
             >
               <BarChart3 className="h-4 w-4 mr-2" />
               View Analytics

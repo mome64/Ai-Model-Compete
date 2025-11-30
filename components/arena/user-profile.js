@@ -102,12 +102,14 @@ const UserProfile = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-white">Your Profile</h2>
-        <p className="text-gray-400">View and manage your AI Arena profile</p>
+        <h2 className="text-2xl font-bold text-foreground">Your Profile</h2>
+        <p className="text-muted-foreground">
+          View and manage your AI Arena profile
+        </p>
       </div>
 
       {/* Profile Card */}
-      <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
+      <Card className="bg-card border-border">
         <CardContent className="p-6">
           <div className="flex flex-col md:flex-row gap-6">
             {/* Avatar */}
@@ -118,9 +120,9 @@ const UserProfile = () => {
               {isEditing && (
                 <Button
                   size="sm"
-                  className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-gray-800 border-2 border-gray-900 p-0"
+                  className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-muted border-2 border-border p-0"
                 >
-                  <Camera className="h-4 w-4 text-gray-300" />
+                  <Camera className="h-4 w-4 text-muted-foreground" />
                 </Button>
               )}
             </div>
@@ -136,10 +138,10 @@ const UserProfile = () => {
                       onChange={(e) =>
                         setProfile({ ...profile, name: e.target.value })
                       }
-                      className="text-2xl font-bold bg-gray-800 border border-gray-700 rounded px-2 py-1 text-white"
+                      className="text-2xl font-bold bg-background border border-input rounded px-2 py-1 text-foreground"
                     />
                   ) : (
-                    <h1 className="text-2xl font-bold text-white">
+                    <h1 className="text-2xl font-bold text-foreground">
                       {profile.name}
                     </h1>
                   )}
@@ -159,7 +161,7 @@ const UserProfile = () => {
                     <Button
                       onClick={() => setIsEditing(true)}
                       variant="outline"
-                      className="border-gray-700 text-gray-300 hover:bg-gray-800"
+                      className="border-border text-foreground hover:bg-accent"
                     >
                       <Edit className="h-4 w-4 mr-2" />
                       Edit Profile
@@ -174,29 +176,29 @@ const UserProfile = () => {
                   onChange={(e) =>
                     setProfile({ ...profile, bio: e.target.value })
                   }
-                  className="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1 text-white mb-4"
+                  className="w-full bg-background border border-input rounded px-2 py-1 text-foreground mb-4"
                   rows={3}
                 />
               ) : (
-                <p className="text-gray-300 mb-4">{profile.bio}</p>
+                <p className="text-muted-foreground mb-4">{profile.bio}</p>
               )}
 
               <div className="flex flex-wrap gap-4 text-sm">
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-gray-500" />
-                  <span className="text-gray-400">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">
                     Joined {profile.joinDate}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Zap className="h-4 w-4 text-amber-400" />
-                  <span className="text-gray-400">
+                  <span className="text-muted-foreground">
                     {profile.battlesFought} battles
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Star className="h-4 w-4 text-yellow-400" />
-                  <span className="text-gray-400">
+                  <span className="text-muted-foreground">
                     {profile.totalPoints} points
                   </span>
                 </div>
@@ -204,31 +206,33 @@ const UserProfile = () => {
             </div>
 
             {/* Stats */}
-            <div className="bg-gray-800/30 rounded-lg p-4 border border-gray-700">
+            <div className="bg-muted/30 rounded-lg p-4 border border-border">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center">
                   <div className="text-2xl font-bold text-cyan-400">
                     {profile.winRate}%
                   </div>
-                  <div className="text-sm text-gray-400">Win Rate</div>
+                  <div className="text-sm text-muted-foreground">Win Rate</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-amber-400">
                     #{profile.rank}
                   </div>
-                  <div className="text-sm text-gray-400">Global Rank</div>
+                  <div className="text-sm text-muted-foreground">
+                    Global Rank
+                  </div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-green-400">
                     {profile.wins}
                   </div>
-                  <div className="text-sm text-gray-400">Wins</div>
+                  <div className="text-sm text-muted-foreground">Wins</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-purple-400">
                     {profile.battlesFought - profile.wins}
                   </div>
-                  <div className="text-sm text-gray-400">Losses</div>
+                  <div className="text-sm text-muted-foreground">Losses</div>
                 </div>
               </div>
             </div>
@@ -237,9 +241,9 @@ const UserProfile = () => {
       </Card>
 
       {/* Achievements */}
-      <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
+      <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-white">
+          <CardTitle className="flex items-center gap-2 text-foreground">
             <Award className="h-5 w-5 text-amber-400" />
             Achievements
           </CardTitle>
@@ -252,8 +256,8 @@ const UserProfile = () => {
                 whileHover={{ scale: 1.02 }}
                 className={`p-4 rounded-lg border ${
                   achievement.earned
-                    ? "bg-gradient-to-br from-amber-900/20 to-amber-900/10 border-amber-500/30"
-                    : "bg-gray-800/30 border-gray-700"
+                    ? "bg-amber-900/20 border-amber-500/30"
+                    : "bg-muted/30 border-border"
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -261,7 +265,7 @@ const UserProfile = () => {
                     className={`h-10 w-10 rounded-full flex items-center justify-center ${
                       achievement.earned
                         ? "bg-amber-500/20 text-amber-400"
-                        : "bg-gray-700 text-gray-500"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     <Trophy className="h-5 w-5" />
@@ -269,12 +273,14 @@ const UserProfile = () => {
                   <div>
                     <h3
                       className={`font-medium ${
-                        achievement.earned ? "text-amber-400" : "text-gray-400"
+                        achievement.earned
+                          ? "text-amber-400"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {achievement.name}
                     </h3>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted-foreground">
                       {achievement.description}
                     </p>
                   </div>
@@ -286,9 +292,9 @@ const UserProfile = () => {
       </Card>
 
       {/* Recent Activity */}
-      <Card className="bg-gradient-to-br from-gray-900 to-black border-gray-800">
+      <Card className="bg-card border-border">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-white">
+          <CardTitle className="flex items-center gap-2 text-foreground">
             <Zap className="h-5 w-5 text-cyan-400" />
             Recent Activity
           </CardTitle>
@@ -298,11 +304,15 @@ const UserProfile = () => {
             {recentActivity.map((activity) => (
               <div
                 key={activity.id}
-                className="flex items-center justify-between p-3 rounded-lg bg-gray-800/30 border border-gray-700"
+                className="flex items-center justify-between p-3 rounded-lg bg-muted/30 border border-border"
               >
                 <div>
-                  <h3 className="font-medium text-white">{activity.action}</h3>
-                  <p className="text-sm text-gray-400">{activity.date}</p>
+                  <h3 className="font-medium text-foreground">
+                    {activity.action}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {activity.date}
+                  </p>
                 </div>
                 <Badge
                   variant="secondary"
@@ -311,7 +321,7 @@ const UserProfile = () => {
                       ? "bg-green-900/30 text-green-400"
                       : activity.result === "Draw"
                       ? "bg-amber-900/30 text-amber-400"
-                      : "bg-gray-900/30 text-gray-400"
+                      : "bg-muted/30 text-muted-foreground"
                   }
                 >
                   {activity.result}
