@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from "react";
 const SidebarContext = createContext();
 
 export function SidebarProvider({ children }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true); // Changed default to true
 
   return (
     <SidebarContext.Provider value={{ sidebarOpen, setSidebarOpen }}>

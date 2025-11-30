@@ -1,11 +1,8 @@
+"use client";
+
 import Navigation from "@/components/arena/navigation";
 import SidebarToggle from "@/components/arena/sidebar-toggle";
 import { useSidebar } from "@/contexts/sidebar-context.jsx";
-
-export const metadata = {
-  title: "AI Model Arena",
-  description: "Battle and evaluate AI models",
-};
 
 export default function ArenaLayout({ children }) {
   const { sidebarOpen } = useSidebar();
@@ -13,11 +10,7 @@ export default function ArenaLayout({ children }) {
   return (
     <div className="flex h-screen bg-black text-white">
       {/* Sidebar */}
-      <div
-        className={`${
-          sidebarOpen ? "w-64" : "w-20"
-        } transition-all duration-300 ease-in-out`}
-      >
+      <div className="transition-all duration-300 ease-in-out">
         <Navigation />
       </div>
 

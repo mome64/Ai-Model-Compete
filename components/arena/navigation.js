@@ -1,60 +1,74 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { 
-  Zap, 
-  Trophy, 
-  BarChart3, 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Zap,
+  Trophy,
+  BarChart3,
   Settings,
   Home,
   Users,
   Calendar,
-  Library
-} from 'lucide-react';
+  Library,
+} from "lucide-react";
+import { useSidebar } from "@/contexts/sidebar-context.jsx"; // Added import
 
 const Navigation = () => {
   const pathname = usePathname();
-  
+  const { sidebarOpen } = useSidebar(); // Added destructuring
+
   const navItems = [
-    { name: 'Dashboard', href: '/arena', icon: Home },
-    { name: 'Battle', href: '/arena/battle', icon: Zap },
-    { name: 'Leaderboard', href: '/arena/leaderboard', icon: Trophy },
-    { name: 'Analytics', href: '/arena/analytics', icon: BarChart3 },
-    { name: 'Tournaments', href: '/arena/tournaments', icon: Calendar },
-    { name: 'Models', href: '/arena/models', icon: Users },
-    { name: 'Prompts', href: '/arena/prompts', icon: Library },
-    { name: 'Settings', href: '/arena/settings', icon: Settings },
+    { name: "Dashboard", href: "/arena", icon: Home },
+    { name: "Battle", href: "/arena/battle", icon: Zap },
+    { name: "Leaderboard", href: "/arena/leaderboard", icon: Trophy },
+    { name: "Analytics", href: "/arena/analytics", icon: BarChart3 },
+    { name: "Tournaments", href: "/arena/tournaments", icon: Calendar },
+    { name: "Models", href: "/arena/models", icon: Users },
+    { name: "Prompts", href: "/arena/prompts", icon: Library },
+    { name: "Settings", href: "/arena/settings", icon: Settings },
   ];
 
   return (
-    <nav className="flex flex-col h-full bg-gray-900/50 border-r border-gray-800 w-64">
+    <nav
+      className={`flex flex-col h-full bg-gray-900/50 border-r border-gray-800 ${
+        sidebarOpen ? "w-64" : "w-20"
+      }`}
+    >
       <div className="p-4 border-b border-gray-800">
-        <h2 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        <h2
+          className={`text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent ${
+            !sidebarOpen && "hidden"
+          }`}
+        >
           AI Arena
         </h2>
       </div>
-      
+
       <div className="flex-1 p-4">
         <ul className="space-y-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
-            
+
             return (
               <li key={item.name}>
                 <Link href={item.href}>
                   <Button
                     variant={isActive ? "secondary" : "ghost"}
                     className={`w-full justify-start ${
-                      isActive 
-                        ? 'bg-cyan-900/30 text-cyan-400 hover:bg-cyan-900/40' 
-                        : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                      isActive
+                        ? "bg-cyan-900/30 text-cyan-400 hover:bg-cyan-900/40"
+                        : "text-gray-300 hover:bg-gray-800 hover:text-white"
                     }`}
                   >
-                    <Icon className="h-4 w-4 mr-3" />
-                    {item.name}
+                    <Icon className="h-4 w-4" />
+                    {sidebarOpen && (
+                      <>
+                        <span className="ml-3">{item.name}</span>
+                      </>
+                    )}
                   </Button>
                 </Link>
               </li>
@@ -62,11 +76,13 @@ const Navigation = () => {
           })}
         </ul>
       </div>
-      
+
       <div className="p-4 border-t border-gray-800">
-        <div className="text-xs text-gray-500">
-          AI Model Evaluation Arena v1.0
-        </div>
+        {sidebarOpen && (
+          <div className="text-xs text-gray-500">
+            AI Model Evaluation Arena v1.0
+          </div>
+        )}
       </div>
     </nav>
   );
