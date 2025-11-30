@@ -18,7 +18,7 @@ const Navigation = () => {
   const pathname = usePathname();
   
   const navItems = [
-    { name: 'Home', href: '/arena', icon: Home },
+    { name: 'Dashboard', href: '/arena', icon: Home },
     { name: 'Battle', href: '/arena/battle', icon: Zap },
     { name: 'Leaderboard', href: '/arena/leaderboard', icon: Trophy },
     { name: 'Analytics', href: '/arena/analytics', icon: BarChart3 },
