@@ -1,7 +1,6 @@
 "use client";
 
 import Navigation from "@/components/arena/navigation";
-import SidebarToggleButton from "@/components/arena/sidebar-toggle-button";
 import ThemeToggle from "@/components/arena/theme-toggle";
 import { useSidebar } from "@/contexts/sidebar-context.jsx";
 
@@ -24,7 +23,6 @@ export default function ArenaLayout({ children }) {
         <header className="bg-background/50 border-b border-border p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <SidebarToggleButton />
               <h1 className="text-xl font-semibold">AI Model Arena</h1>
             </div>
             <div className="flex items-center space-x-4">

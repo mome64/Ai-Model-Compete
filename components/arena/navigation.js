@@ -13,11 +13,12 @@ import {
   Calendar,
   Library,
 } from "lucide-react";
-import { useSidebar } from "@/contexts/sidebar-context.jsx"; // Added import
+import { useSidebar } from "@/contexts/sidebar-context.jsx";
+import SidebarToggleButton from "@/components/arena/sidebar-toggle-button";
 
 const Navigation = () => {
   const pathname = usePathname();
-  const { sidebarOpen } = useSidebar(); // Added destructuring
+  const { sidebarOpen } = useSidebar();
 
   const navItems = [
     { name: "Dashboard", href: "/arena", icon: Home },
@@ -36,7 +37,7 @@ const Navigation = () => {
         sidebarOpen ? "w-64" : "w-20"
       }`}
     >
-      <div className="p-4 border-b border-border">
+      <div className="p-4 border-b border-border flex items-center justify-between">
         <h2
           className={`text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent ${
             !sidebarOpen && "hidden"
@@ -44,6 +45,7 @@ const Navigation = () => {
         >
           AI Arena
         </h2>
+        <SidebarToggleButton />
       </div>
 
       <div className="flex-1 p-4">
