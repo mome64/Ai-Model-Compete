@@ -22,12 +22,12 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Dashboard", href: "/arena", icon: Home },
-    { name: "Battle", href: "/arena/battle", icon: Zap },
-    { name: "Leaderboard", href: "/arena/leaderboard", icon: Trophy },
-    { name: "Analytics", href: "/arena/analytics", icon: BarChart3 },
-    { name: "Tournaments", href: "/arena/tournaments", icon: Calendar },
-    { name: "Models", href: "/arena/models", icon: Users },
-    { name: "Prompts", href: "/arena/prompts", icon: Library },
+    { name: "Competition", href: "/arena/competition", icon: Zap },
+    { name: "Battle", href: "/arena/battle", icon: Trophy },
+    { name: "Leaderboard", href: "/arena/leaderboard", icon: BarChart3 },
+    { name: "Analytics", href: "/arena/analytics", icon: Calendar },
+    { name: "Tournaments", href: "/arena/tournaments", icon: Users },
+    { name: "Models", href: "/arena/models", icon: Library },
     { name: "Settings", href: "/arena/settings", icon: Settings },
   ];
 

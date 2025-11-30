@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { SidebarProvider } from "@/contexts/sidebar-context.jsx";
 import { ThemeProvider } from "@/contexts/theme-context.jsx";
 
@@ -28,7 +27,7 @@ export default function RootLayout({ children }) {
       >
         <SidebarProvider>
           <ThemeProvider>
-            <header className="border-b border-gray-800 bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50">
+            <header className="border-b border-border bg-background/50 backdrop-blur-sm sticky top-0 z-50">
               <div className="container mx-auto px-4 py-3 flex justify-between items-center">
                 <Link
                   href="/"
@@ -36,16 +35,6 @@ export default function RootLayout({ children }) {
                 >
                   AI Arena
                 </Link>
-                <nav className="flex gap-4">
-                  <Link href="/arena">
-                    <Button
-                      variant="ghost"
-                      className="text-gray-300 hover:text-white hover:bg-gray-800"
-                    >
-                      Arena
-                    </Button>
-                  </Link>
-                </nav>
               </div>
             </header>
             <main className="container mx-auto">{children}</main>
