@@ -1,0 +1,75 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { 
+  Zap, 
+  Trophy, 
+  BarChart3, 
+  Settings,
+  Home,
+  Users,
+  Calendar,
+  Library
+} from 'lucide-react';
+
+const Navigation = () => {
+  const pathname = usePathname();
+  
+  const navItems = [
+    { name: 'Home', href: '/arena', icon: Home },
+    { name: 'Battle', href: '/arena/battle', icon: Zap },
+    { name: 'Leaderboard', href: '/arena/leaderboard', icon: Trophy },
+    { name: 'Analytics', href: '/arena/analytics', icon: BarChart3 },
+    { name: 'Tournaments', href: '/arena/tournaments', icon: Calendar },
+    { name: 'Models', href: '/arena/models', icon: Users },
+    { name: 'Prompts', href: '/arena/prompts', icon: Library },
+    { name: 'Settings', href: '/arena/settings', icon: Settings },
+  ];
+
+  return (
+    <nav className="flex flex-col h-full bg-gray-900/50 border-r border-gray-800 w-64">
+      <div className="p-4 border-b border-gray-800">
+        <h2 className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+          AI Arena
+        </h2>
+      </div>
+      
+      <div className="flex-1 p-4">
+        <ul className="space-y-2">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+            
+            return (
+              <li key={item.name}>
+                <Link href={item.href}>
+                  <Button
+                    variant={isActive ? "secondary" : "ghost"}
+                    className={`w-full justify-start ${
+                      isActive 
+                        ? 'bg-cyan-900/30 text-cyan-400 hover:bg-cyan-900/40' 
+                        : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 mr-3" />
+                    {item.name}
+                  </Button>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      
+      <div className="p-4 border-t border-gray-800">
+        <div className="text-xs text-gray-500">
+          AI Model Evaluation Arena v1.0
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navigation;
